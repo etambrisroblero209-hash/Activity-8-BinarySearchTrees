@@ -28,51 +28,60 @@ Task 4:
 using namespace std;
 
 struct Node {
-    int data;
-    Node* left;
-    Node* right;
+int data;
+Node* left;
+Node* right;
 };
 
 Node* createNode(int value) {
-    Node* newNode = new Node();
-    newNode->data = value;
-    newNode->left = newNode->right = nullptr;
-    return newNode;
+Node* newNode = new Node();
+newNode->data = value;
+newNode->left = newNode->right = nullptr;
+return newNode;
 }
 
 Node* insert(Node* root, int value) {
-    if (root == nullptr)
-        return createNode(value);
-    if (value < root->data)
-        root->left = insert(root->left, value);
-    else
-        root->right = insert(root->right, value);
-    return root;
+if (root == nullptr) {
+cout << "Inserting " << value << " as a new node." << endl;
+return createNode(value);
+}
+if (value < root->data) {
+cout << "Inserting " << value << " to the LEFT of " << root->data << endl;
+root->left = insert(root->left, value);
+}
+else {
+cout << "Inserting " << value << " to the RIGHT of " << root->data << endl;
+root->right = insert(root->right, value);
+}
+return root;
 }
 
 void inorder(Node* root) {
-    if (root != nullptr) {
-        inorder(root->left);
-        cout << root->data << " ";
-        inorder(root->right);
-    }
+if (root != nullptr) {
+inorder(root->left);
+cout << root->data << " ";
+inorder(root->right);
+}
 }
 
 int main() {
-    int arr[] = {1, 5, 9, 2, 4, 10, 6, 3, 8};
-    int n = sizeof(arr) / sizeof(arr[0]);
-    Node* root = nullptr;
+int arr[] = {1, 5, 9, 2, 4, 10, 6, 3, 8};
+int n = sizeof(arr) / sizeof(arr[0]);
+Node* root = nullptr;
 
-    for (int i = 0; i < n; i++)
-        root = insert(root, arr[i]);
 
-    cout << "Inorder traversal of the Binary Search Tree: ";
-    inorder(root);
-    cout << endl;
+cout << "Starting BST insertion process..." << endl;
+for (int i = 0; i < n; i++)
+    root = insert(root, arr[i]);
 
-    return 0;
+cout << "Inorder traversal of the Binary Search Tree: ";
+inorder(root);
+cout << endl;
+
+return 0;
+
+
 }
 
-
-video: https://youtu.be/3h_kEgWJ8ms
+video: https://youtu.be/cnTDF9n8cRU
 
